@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-ink-100 antialiased;
+  background-image:
+    radial-gradient(1100px 600px at 78% -8%, rgba(91, 134, 255, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(43, 208, 138, 0.05), transparent 55%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* ---- surfaces ---- */
+  .surface {
+    @apply rounded-2xl border border-ink-700/70 bg-ink-900/80 shadow-card backdrop-blur-sm;
+  }
+  .surface-pad {
+    @apply surface p-6;
+  }
+  .surface-inset {
+    @apply rounded-xl border border-ink-700/60 bg-ink-850/60;
+  }
+
+  /* a panel with a titled header */
+  .panel {
+    @apply surface overflow-hidden;
+  }
+  .panel-head {
+    @apply flex items-center justify-between gap-3 border-b border-ink-700/60 px-6 py-4;
+  }
+  .panel-title {
+    @apply text-sm font-semibold text-ink-100;
+  }
+  .panel-body {
+    @apply p-6;
+  }
+
+  /* ---- typography helpers ---- */
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-400;
+  }
+  .help {
+    @apply text-[13px] leading-relaxed text-ink-400;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  /* ---- form controls ---- */
+  .field-label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-400;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink-600/80 bg-ink-850 px-3.5 py-2.5 font-mono text-sm text-ink-100
+      placeholder:font-sans placeholder:text-ink-500 transition-colors
+      focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15 disabled:opacity-50;
+  }
+
+  /* ---- buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600/80 bg-ink-800 px-4 py-2.5
+      text-sm font-semibold text-ink-100 transition-all hover:bg-ink-750 active:scale-[0.99]
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply rounded-xl px-5 py-3 text-base;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-white shadow-[0_6px_20px_-8px_rgba(91,134,255,0.7)] hover:bg-accent-dim;
+  }
+  .btn-long {
+    @apply border-transparent bg-long/15 text-long ring-1 ring-inset ring-long/40 hover:bg-long/25;
+  }
+  .btn-long-solid {
+    @apply border-transparent bg-long text-ink-950 shadow-[0_6px_20px_-8px_rgba(43,208,138,0.7)] hover:brightness-110;
+  }
+  .btn-short {
+    @apply border-transparent bg-short/15 text-short ring-1 ring-inset ring-short/40 hover:bg-short/25;
+  }
+  .btn-short-solid {
+    @apply border-transparent bg-short text-white shadow-[0_6px_20px_-8px_rgba(255,93,108,0.7)] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-ink-300 hover:bg-ink-800 hover:text-ink-100;
+  }
+
+  /* ---- pills / badges ---- */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  /* ---- stat block ---- */
+  .stat-value {
+    @apply num text-2xl font-bold text-ink-100;
+  }
+}
+
+/* range slider polish */
+input[type="range"] {
+  @apply h-1.5 cursor-pointer appearance-none rounded-full bg-ink-700;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply h-4 w-4 appearance-none rounded-full bg-accent shadow-[0_0_0_4px_rgba(91,134,255,0.2)];
+}

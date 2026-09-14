@@ -1,0 +1,22 @@
+{
+  "chainId": 84532,
+  "rpcUrl": "https://sepolia.base.org",
+  "deployed": true,
+  "contracts": {
+    "MockUSDC": "0x10E800ffAfC5e62927389A7acb4202FDc15C2639",
+    "ValidatorToken": "0x07C1B323f7441b35997dDC586ae7f347Af0da0Ab",
+    "ValidatorRegistry": "0xA1d8f73C9a6AA601b0Cf3017ADE217D24D091EAD",
+    "ValidatorVoting": "0xB6A1B054aBaE152e1ABa822CfC3c3f2443CC75d6",
+    "MarketFactory": "0x95a4c414BE79C22AfeB46dAdB497Dc535bf4b64D"
+  },
+  "validator": "0x9e454a6773301b1058c216510E89a9cd569131b7",
+  "fastWindows": true,
+  "windows": {
+    "disputeWindow": 900,
+    "commitWindow": 600,
+    "revealWindow": 600,
+    "snapBuffer": 300,
+    "challengeCooldown": 300
+  },
+  "demoMarket": "0x3fe5069D23be05d8587FCAF1095C709dbA55B5fC"
+}

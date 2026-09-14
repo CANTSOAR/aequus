@@ -16,6 +16,29 @@ future deployment is a redeploy with different arguments, not a code change.
 | `B` | Buffer between vote close (median public) and mechanical price snap | **2 hours** | Per §5 this is a mechanical buffer, not a secrecy period — the arbitrage convergence happens during it. Kept short to bound staleness. |
 | `K` | Platform-wide concurrent-challenge cap | **100 (loose)** | Per `mvp_scaffold.md`: with one validator the corrupted-majority formula doesn't bind. Present and enforced in `MarketFactory`, deliberately loose; tighten via the real formula when validator #2 joins. |
 
+### Anti-extraction controls on the undisputed path (added after the security audit)
+
+The audit found that the optimistic/undisputed path (`new_idea.md` §6) let a
+challenger repeg the market to their own claim at zero cost and unbounded
+size — a challenger holding a position could self-determine the price and
+extract the counterparty's margin. These three controls make that attack
+costly, bounded, and rate-limited. They apply **only to the undisputed path**;
+a disputed challenge still resolves to the validator median with no cap
+(the validator is the attested source of truth).
+
+| Parameter | Meaning | Chosen value | Reasoning |
+|---|---|---|---|
+| `maxUndisputedMoveBps` | Max price move a single undisputed resolution may apply (clamped, not reverted) | **20%** | A challenger can't snap the mark to an arbitrary price in one shot; a larger correction must go through a validator vote. Undisputed moves land between the 5% eligibility floor and this 20% ceiling. |
+| `undisputedForfeitBps` | Portion of the bond forfeited to the insurance fund on any undisputed repeg | **50%** | An undisputed repeg is no longer free — it costs half the bond every time, which both deters self-repeg extraction and seeds the insurance fund that backs the re-marked counterparties. |
+| `challengeCooldown` | Min time between one challenge resolving and the next being fileable on a market | **6 hours** (5 min in fast-windows testnet mode) | Rate-limits the "keep a market permanently under challenge and walk it every window" griefing vector. Genesis is exempt (it doesn't set the cooldown clock). |
+
+Deferred (audit MEDIUM-3, scoped to before mainnet): the vAMM's
+path-dependent PnL still means an honest winner can be under-paid when the
+pnl pool is empty (residual gain is dropped as `BadDebt`, never minted). The
+forfeit above now seeds insurance to partially cover this, but a real
+counterparty-settlement / socialized-loss model is still needed before real
+collateral. Documented, not yet built.
+
 ## Trading/margin parameters (not in the spec, needed for `Vault`/`Market`)
 
 | Parameter | Value | Reasoning |
